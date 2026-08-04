@@ -133,7 +133,8 @@ Competitors (Elfster, Giftster, GiftList) own "shared wishlist" and "secret sant
 - Internal linking: FAQ "Learn More" → guides; each guide cross-links 2–3 sibling guides + home
 - Canonical URLs, Open Graph + Twitter cards, descriptive alt text on all screenshots
 - sitemap.xml + robots.txt
-- Real content depth on guides (800+ words), answering the query before pitching the app
+- Guides answer the query before pitching the app (currently ~500-615 words each; worth
+  expanding to 1,000+ for competitive informational queries)
 
 ## Key Product Facts (for marketing copy)
 
