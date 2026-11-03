@@ -29,6 +29,8 @@
     ]
   }
   </script>
+  <!-- TelemetryDeck Web SDK: anonymous pageviews, visitors counted server-side -->
+  <script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="F9681568-C11D-472E-A2FE-D0F18AAB59B2"></script>
 </head>
 <body>
   <nav class="nav">
@@ -37,7 +39,7 @@
       <div class="nav-links">
         <a href="/guides/">Guides</a>
         <a href="/#faq">FAQ</a>
-        <a class="nav-cta" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380">Download</a>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380" target="_blank" rel="noopener">Download</a>
       </div>
     </div>
   </nav>
@@ -98,7 +100,7 @@
       <img class="app-icon" src="/assets/app-icon-180.png" alt="Gifted app icon" width="76" height="76">
       <h2>Put the guides into practice</h2>
       <p class="sub" style="max-width:560px;margin:0 auto 28px;color:var(--ink-soft);">Gifted is the free gift tracker for iPhone &amp; iPad - lists, budgets, ideas, and reminders in one private app.</p>
-      <a class="btn" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380">Download Gifted Free</a>
+      <a class="btn" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380" target="_blank" rel="noopener">Download Gifted Free</a>
       <p class="btn-sub">★★★★★ 5.0 · Free · iPhone &amp; iPad</p>
     </div>
   </section>
@@ -112,7 +114,7 @@
         </div>
         <div class="foot-col">
           <h4>App</h4>
-          <a href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380">Download on the App Store</a>
+          <a href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380" target="_blank" rel="noopener">Download on the App Store</a>
           <a href="/#screenshots">Screenshots</a>
           <a href="/#how-it-works">How It Works</a>
           <a href="/#faq">FAQ</a>
@@ -137,9 +139,31 @@
   </footer>
 
   <script type="module">
-    import TelemetryDeck from 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk/dist/telemetrydeck.min.js';
-    const td = new TelemetryDeck({ appID: 'F9681568-C11D-472E-A2FE-D0F18AAB59B2', clientUser: 'anonymous' });
-    td.signal('webGuidesIndexView');
+    import TelemetryDeck from 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk@2.0.4/dist/telemetrydeck.min.js';
+
+    // A stable per-visitor ID, so signals are attributed to visitors rather than
+    // collapsing into one shared user. The SDK hashes it before it leaves the browser.
+    function visitorID() {
+      try {
+        var id = localStorage.getItem('td-visitor');
+        if (!id) {
+          id = crypto.randomUUID();
+          localStorage.setItem('td-visitor', id);
+        }
+        return id;
+      } catch (e) {
+        return crypto.randomUUID();
+      }
+    }
+
+    var isLocal = /^localhost$|^127(\.\d+){0,2}\.\d+$|^\[::1?\]$/.test(location.hostname)
+      || location.protocol === 'file:';
+
+    const td = new TelemetryDeck({
+      appID: 'F9681568-C11D-472E-A2FE-D0F18AAB59B2',
+      clientUser: visitorID(),
+      testMode: isLocal
+    });
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(a => {
       a.addEventListener('click', () => td.signal('webAppStoreClick'));
     });

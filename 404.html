@@ -73,6 +73,8 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
   <link rel="apple-touch-icon" href="/assets/app-icon-180.png">
   <link rel="manifest" href="/site.webmanifest">
+  <!-- TelemetryDeck Web SDK: anonymous pageviews, visitors counted server-side -->
+  <script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="F9681568-C11D-472E-A2FE-D0F18AAB59B2"></script>
 </head>
 <body>
   <div class="card">
@@ -85,7 +87,7 @@
       <hr class="divider">
       <p class="open-label">Have the app? Open it and enter the code, or download it below.</p>
       <a class="btn" id="open-btn" href="#">Open in Gifted</a>
-      <a class="btn-secondary" href="https://apps.apple.com/app/id6749803380">Download on the App Store</a>
+      <a class="btn-secondary" href="https://apps.apple.com/app/id6749803380" target="_blank" rel="noopener">Download on the App Store</a>
     </div>
     <div id="notfound-view" style="display:none">
       <h1>Page Not Found</h1>
@@ -95,10 +97,30 @@
   </div>
 
   <script type="module">
-    import TelemetryDeck from 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk/dist/telemetrydeck.min.js';
+    import TelemetryDeck from 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk@2.0.4/dist/telemetrydeck.min.js';
+
+    // A stable per-visitor ID, so signals are attributed to visitors rather than
+    // collapsing into one shared user. The SDK hashes it before it leaves the browser.
+    function visitorID() {
+      try {
+        var id = localStorage.getItem('td-visitor');
+        if (!id) {
+          id = crypto.randomUUID();
+          localStorage.setItem('td-visitor', id);
+        }
+        return id;
+      } catch (e) {
+        return crypto.randomUUID();
+      }
+    }
+
+    var isLocal = /^localhost$|^127(\.\d+){0,2}\.\d+$|^\[::1?\]$/.test(location.hostname)
+      || location.protocol === 'file:';
+
     const td = new TelemetryDeck({
       appID: 'F9681568-C11D-472E-A2FE-D0F18AAB59B2',
-      clientUser: 'anonymous'
+      clientUser: visitorID(),
+      testMode: isLocal
     });
 
     var path = window.location.pathname;

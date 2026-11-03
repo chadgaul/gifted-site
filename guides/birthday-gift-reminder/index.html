@@ -24,6 +24,8 @@
   <meta name="apple-itunes-app" content="app-id=6749803380">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Never Forget a Birthday Gift Again", "description": "Birthday reminders that arrive in time to actually shop - paired with saved gift ideas and a budget. How to stop scrambling for last-minute birthday gifts.", "author": {"@type": "Organization", "name": "Gifted"}, "publisher": {"@type": "Organization", "name": "Gifted", "logo": {"@type": "ImageObject", "url": "https://mygiftedapp.com/assets/app-icon-512.png"}}, "image": "https://mygiftedapp.com/assets/app-icon-1024.png", "mainEntityOfPage": "https://mygiftedapp.com/guides/birthday-gift-reminder/", "datePublished": "2026-07-26", "dateModified": "2026-07-26"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://mygiftedapp.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://mygiftedapp.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Never Forget a Birthday Gift", "item": "https://mygiftedapp.com/guides/birthday-gift-reminder/"}]}</script>
+  <!-- TelemetryDeck Web SDK: anonymous pageviews, visitors counted server-side -->
+  <script async src="https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js" data-app-id="F9681568-C11D-472E-A2FE-D0F18AAB59B2"></script>
 </head>
 <body>
   <nav class="nav">
@@ -32,7 +34,7 @@
       <div class="nav-links">
         <a href="/guides/">Guides</a>
         <a href="/#faq">FAQ</a>
-        <a class="nav-cta" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380">Download</a>
+        <a class="nav-cta" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380" target="_blank" rel="noopener">Download</a>
       </div>
     </div>
   </nav>
@@ -73,7 +75,7 @@
       <img src="/assets/app-icon-180.png" alt="Gifted app icon" width="60" height="60">
       <h3>Try Gifted - free on the App Store</h3>
       <p>Gifted pairs birthday countdowns with each person's saved gift ideas and budget - reminders that come with answers.</p>
-      <a class="btn" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380">Download Gifted Free</a>
+      <a class="btn" href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380" target="_blank" rel="noopener">Download Gifted Free</a>
       <p class="btn-sub">★★★★★ 5.0 · iPhone &amp; iPad · No account required</p>
     </div>
   </article>
@@ -94,7 +96,7 @@
         </div>
         <div class="foot-col">
           <h4>App</h4>
-          <a href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380">Download on the App Store</a>
+          <a href="https://apps.apple.com/us/app/gifted-christmas-list/id6749803380" target="_blank" rel="noopener">Download on the App Store</a>
           <a href="/#screenshots">Screenshots</a>
           <a href="/#how-it-works">How It Works</a>
           <a href="/#faq">FAQ</a>
@@ -119,9 +121,31 @@
   </footer>
 
   <script type="module">
-    import TelemetryDeck from 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk/dist/telemetrydeck.min.js';
-    const td = new TelemetryDeck({ appID: 'F9681568-C11D-472E-A2FE-D0F18AAB59B2', clientUser: 'anonymous' });
-    td.signal('webGuideView', { guide: 'birthday-gift-reminder' });
+    import TelemetryDeck from 'https://cdn.jsdelivr.net/npm/@telemetrydeck/sdk@2.0.4/dist/telemetrydeck.min.js';
+
+    // A stable per-visitor ID, so signals are attributed to visitors rather than
+    // collapsing into one shared user. The SDK hashes it before it leaves the browser.
+    function visitorID() {
+      try {
+        var id = localStorage.getItem('td-visitor');
+        if (!id) {
+          id = crypto.randomUUID();
+          localStorage.setItem('td-visitor', id);
+        }
+        return id;
+      } catch (e) {
+        return crypto.randomUUID();
+      }
+    }
+
+    var isLocal = /^localhost$|^127(\.\d+){0,2}\.\d+$|^\[::1?\]$/.test(location.hostname)
+      || location.protocol === 'file:';
+
+    const td = new TelemetryDeck({
+      appID: 'F9681568-C11D-472E-A2FE-D0F18AAB59B2',
+      clientUser: visitorID(),
+      testMode: isLocal
+    });
     document.querySelectorAll('a[href^="https://apps.apple.com"]').forEach(a => {
       a.addEventListener('click', () => td.signal('webAppStoreClick', { guide: 'birthday-gift-reminder' }));
     });
