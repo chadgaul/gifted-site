@@ -124,6 +124,9 @@ Competitors (Elfster, Giftster, GiftList) own "shared wishlist" and "secret sant
 | avoid-duplicate-gifts | "avoid buying duplicate gifts", "forgot what christmas gifts I bought", "track gifts already bought" | I bought twice / lost gifts in hiding spots |
 | birthday-gift-reminder | "birthday gift reminder app", "app to remember birthdays and gifts" | I keep scrambling at the last minute for birthdays |
 | christmas-shopping-list-app | "christmas shopping list app", "organize christmas shopping", "start christmas shopping early" | How do I get ahead of the season without chaos |
+| christmas-wish-list-app | "christmas wish list app", "how to make a christmas wish list", "wish list to share with family" | How do I tell people what I want without spoiling the surprise |
+| shared-gift-list | "shared gift list app", "coordinate gifts with family", "group gift list" | How do we stop several people buying the same thing |
+| join-shared-wishlist | "how to join a wishlist", "claim a gift on a wishlist", Gifted share code help | I got an invite - what do I do with it |
 
 ### On-page SEO checklist applied to the site
 
