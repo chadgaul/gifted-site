@@ -127,6 +127,7 @@ Competitors (Elfster, Giftster, GiftList) own "shared wishlist" and "secret sant
 | christmas-wish-list-app | "christmas wish list app", "how to make a christmas wish list", "wish list to share with family" | How do I tell people what I want without spoiling the surprise |
 | shared-gift-list | "shared gift list app", "coordinate gifts with family", "group gift list" | How do we stop several people buying the same thing |
 | join-shared-wishlist | "how to join a wishlist", "claim a gift on a wishlist", Gifted share code help | I got an invite - what do I do with it |
+| event-countdown-widget | "countdown widget iphone", "event countdown app", "vacation countdown widget", "days until widget" | Non-gift use: count down to trips and milestones |
 
 ### On-page SEO checklist applied to the site
 
