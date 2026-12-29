@@ -150,5 +150,5 @@ Competitors (Elfster, Giftster, GiftList) own "shared wishlist" and "secret sant
 - Photos, store links, and notes per gift
 - Analytics: spending trends, category insights, seasonal patterns, event readiness
 - Data export
-- Privacy-first: no account required, data stays in iCloud, syncs across iPhone and iPad
+- No account required to start; data stays on device unless you sign in to sync (Apple or email) or share lists. No iCloud sync
 - TelemetryDeck (privacy-respecting) analytics on the website
