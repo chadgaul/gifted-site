@@ -21,7 +21,7 @@
 | Minimum OS | iOS 18.6, iPhone + iPad (iosUniversal) |
 | App size | ~5.5 MB |
 | Website | https://mygiftedapp.com |
-| Privacy policy | https://chadgaul.github.io/app-pages/privacy-policy/ |
+| Privacy policy | https://mygiftedapp.com/privacy-policy/ |
 
 ## App Store Description (verbatim)
 

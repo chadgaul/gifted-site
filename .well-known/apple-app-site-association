@@ -4,7 +4,9 @@
       {
         "appIDs": ["8UXMLJ3V8A.com.cglab.Gifted"],
         "components": [
-          { "/": "/lists/*/join" }
+          { "/": "/lists/*/join" },
+          { "/": "/share" },
+          { "/": "/share/" }
         ]
       }
     ]

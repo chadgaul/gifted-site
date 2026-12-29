@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Gift List - Gifted</title>
+  <meta name="robots" content="noindex">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 48px 32px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+    }
+    .emoji { font-size: 64px; margin-bottom: 16px; }
+    h1 { font-size: 24px; font-weight: 700; color: #111827; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #6b7280; margin-bottom: 28px; line-height: 1.5; }
+    .code-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; margin-bottom: 8px; }
+    .code {
+      font-family: 'SF Mono', 'Menlo', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: #111827;
+      background: #f3f4f6;
+      padding: 14px 20px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-bottom: 28px;
+    }
+    .divider { border: none; border-top: 1px solid #f3f4f6; margin: 0 0 24px; }
+    .open-label { font-size: 14px; color: #6b7280; margin-bottom: 12px; }
+    .btn {
+      display: block;
+      background: #6366f1;
+      color: white;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 13px;
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+    .btn:hover { background: #4f46e5; }
+    .btn-secondary {
+      display: block;
+      background: #f3f4f6;
+      color: #374151;
+      text-decoration: none;
+      padding: 15px;
+      border-radius: 13px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .btn-secondary:hover { background: #e5e7eb; }
+    .no-code { color: #6b7280; font-size: 15px; }
+  </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <!-- No analytics here: the link's # fragment holds the shared gift details -->
+</head>
+<body>
+  <div class="card">
+    <div class="emoji">🎁</div>
+    <h1>A gift list was shared with you</h1>
+    <p class="subtitle">Get Gifted, then tap the link again on your iPhone or iPad to import it.</p>
+    <a class="btn" id="open-btn" href="#">Open in Gifted</a>
+    <a class="btn-secondary" href="https://apps.apple.com/app/id6749803380" target="_blank" rel="noopener">Download on the App Store</a>
+  </div>
+  <script>
+    var data = new URLSearchParams(location.hash.slice(1)).get('data');
+    var btn = document.getElementById('open-btn');
+    if (data) btn.href = 'gifted://import?data=' + encodeURIComponent(data);
+    else btn.style.display = 'none';
+  </script>
+</body>
+</html>
